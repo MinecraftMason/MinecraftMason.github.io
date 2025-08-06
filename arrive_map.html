@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UberEats</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            padding-top: 100px; /* Adjust based on your header height */
+            font-family: Arial, sans-serif;
+            background-image: url('bg.jpg');
+            background-size: cover; /* Resize to cover entire page */
+            background-position: center; /* Center the image */
+            background-repeat: no-repeat; /* Don't repeat the image */
+            background-attachment: fixed; /* Fixed position while scrolling */
+            margin: 0; /* Remove default margin */
+        }
+        
+        .sticky-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px; /* Adjust height as needed */
+            z-index: 1000;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .rounded-box {
+            width: 94%; /* Adjust width as needed */
+            height: 85px;
+            padding: 20px;
+            border-radius: 10px; /* Controls corner roundness */
+            margin: 20px auto; /* Centers the box */
+            background-color: black; 
+            color: white;
+            line-height: 1.4;
+        }
+
+    </style>
+</head>
+<body onclick="window.location.href='home.html'">
+    <!-- Header - 'sticks' to top of page -->
+    <header class="sticky-header">
+        <div id="restaurantName">Restaurant Name</div>
+    </header>
+
+    <script>
+        window.addEventListener('load', function() {
+            // Retrieve and display data
+            function displayOrderData() {
+                const savedData = localStorage.getItem('orderFormData');
+                const restaurantName = document.getElementById('restaurantName');
+                
+                if (savedData) {
+                    const orderData = JSON.parse(savedData);
+                    
+                    // Displays resturant and address info
+                    restaurantName.innerHTML = `
+                        <div class="rounded-box" id="restaurantName">${orderData.restaurant} (${orderData.address})</div>
+                    `
+                } else {
+                    restaurantName.innerHTML = '<div class="no-data">No restaurant data found</div>';
+                }
+            }
+            
+            // Initial display
+            displayOrderData();
+        });
+    </script>
+
+</body>
+</html>

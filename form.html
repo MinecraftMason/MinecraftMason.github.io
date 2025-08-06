@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Order Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .form-container {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #confirmation {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Restaurant Order Form</h1>
+    <div class="form-container">
+        <form id="orderForm">
+            <div class="form-group">
+                <label for="restaurant">Restaurant:</label>
+                <input type="text" id="restaurant" name="restaurant" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="address">Address:</label>
+                <input type="text" id="address" name="address" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="item">Item:</label>
+                <input type="text" id="item" name="item" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="itemDetails">Item Details:</label>
+                <textarea id="itemDetails" name="itemDetails" required></textarea>
+            </div>
+            
+            <button type="submit">Submit Order</button>
+        </form>
+        
+        <div id="confirmation"></div>
+    </div>
+
+    <script>
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const restaurant = document.getElementById('restaurant').value;
+            const address = document.getElementById('address').value;
+            const name = document.getElementById('name').value;
+            const item = document.getElementById('item').value;
+            const itemDetails = document.getElementById('itemDetails').value;
+
+            // Save form data
+            const formData = {
+            restaurant: document.getElementById('restaurant').value,
+            address: document.getElementById('address').value,
+            name: document.getElementById('name').value,
+            item: document.getElementById('item').value,
+            itemDetails: document.getElementById('itemDetails').value
+            };
+
+            localStorage.setItem('orderFormData', JSON.stringify(formData));
+            
+            // Create confirmation message
+            const confirmation = document.getElementById('confirmation');
+            confirmation.innerHTML = `
+                <h2>Order Confirmation</h2>
+                <p><strong>Restaurant:</strong> ${restaurant}</p>
+                <p><strong>Address:</strong> ${address}</p>
+                <p><strong>Name:</strong> ${name}</p>
+                <p><strong>Item:</strong> ${item}</p>
+                <p><strong>Item Details:</strong> ${itemDetails}</p>
+                <p>Thank you for your order!</p>
+            `;
+            
+            // Show confirmation and hide form
+            confirmation.style.display = 'block';
+            confirmation.style.backgroundColor = '#e8f8f5';
+            this.style.display = 'none';
+            
+            // Optional: Reset form (if you want to keep it visible)
+            // this.reset();
+        });
+    </script>
+</body>
+</html>

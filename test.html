@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Order Data</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        .data-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .data-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .data-item:last-child {
+            border-bottom: none;
+        }
+        .data-label {
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 5px;
+        }
+        .data-value {
+            padding-left: 15px;
+        }
+        .no-data {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        .timestamp {
+            font-size: 0.9em;
+            color: #95a5a6;
+            text-align: right;
+            margin-top: 20px;
+        }
+        .clear-btn {
+            display: block;
+            margin: 30px auto 0;
+            padding: 10px 20px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .clear-btn:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <h1>Saved Order Details</h1>
+    
+    <div class="data-container" id="orderDataContainer">
+        <!-- Data will be inserted here by JavaScript -->
+        <div class="no-data">No order data found in storage</div>
+    </div>
+
+    <button class="clear-btn" id="clearStorage">Clear Saved Data</button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('orderDataContainer');
+            const clearBtn = document.getElementById('clearStorage');
+            
+            // Retrieve and display data
+            function displayOrderData() {
+                const savedData = localStorage.getItem('orderFormData');
+                
+                if (savedData) {
+                    const orderData = JSON.parse(savedData);
+
+                     // Convert newlines to <br> tags
+                    const formattedDetails = orderData.itemDetails
+                    .replace(/\n/g, '<br>')
+                    .replace(/  /g, ' &nbsp;'); // Also preserve double spaces if needed
+                    
+                    container.innerHTML = `
+                        <div class="data-item">
+                            <div class="data-label">Restaurant:</div>
+                            <div class="data-value">${orderData.restaurant || 'Not specified'}</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-label">Address:</div>
+                            <div class="data-value">${orderData.address || 'Not specified'}</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-label">Customer Name:</div>
+                            <div class="data-value">${orderData.name || 'Not specified'}</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-label">Item Ordered:</div>
+                            <div class="data-value">${orderData.item || 'Not specified'}</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-label">Item Details:</div>
+                            <div class="data-value">${orderData.itemDetails.replace(/\n/g, '<br>') || 'No details provided'}</div>
+                        </div>
+                        <div class="timestamp">
+                            Submitted: ${orderData.timestamp ? new Date(orderData.timestamp).toLocaleString() : 'Unknown time'}
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = '<div class="no-data">No order data found in storage</div>';
+                }
+            }
+            
+            // Clear storage
+            clearBtn.addEventListener('click', function() {
+                localStorage.removeItem('orderFormData');
+                displayOrderData();
+                alert('Saved data has been cleared');
+            });
+            
+            // Initial display
+            displayOrderData();
+        });
+    </script>
+</body>
+</html>

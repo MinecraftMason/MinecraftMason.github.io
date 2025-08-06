@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UberEats</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            padding-top: 100px; /* Adjust based on your header height */
+            font-family: Arial, sans-serif;
+        }
+        
+        .sticky-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px; /* Adjust height as needed */
+            z-index: 1000;
+            background-color: white;
+        }
+
+        .data-value {
+            font-size: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 50px;
+            font-weight: lighter;
+        }
+
+        .data-value-grey {
+            font-size: 12px;
+            padding-left: 20px;
+            padding-bottom: 10px;
+            padding-top: 10px;
+            background-color: #e0e0e0c3;
+            color: rgb(82, 82, 82);
+        }
+
+        .data-value-black {
+            font-size: 14px;
+            padding-left: 20px;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        .horizontal-bar-thin {
+            width: 100%;
+            height: 2px;
+            background-color: #e0e0e0c3; /* Light gray color */
+            margin: 0; /* Remove any default margins */
+            padding: 1px; /* Remove any default padding */
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Header - 'sticks' to top of page -->
+    <header class="sticky-header">
+        <div class="data-value" onclick="window.location.href='home.html'">Report issue</div>
+    </header>
+
+    <div class="data-value-grey">Need help?</div>
+    <div class="data-value-black">Contact support</div>
+    <div class="data-value-grey">Order</div>
+    <div class="data-value-black">Excessive wait time</div>
+    <div class="horizontal-bar-thin"></div>
+    <div class="data-value-black">Someone else picked up order</div>
+    <div class="data-value-grey">Restaurant</div>
+    <div class="data-value-black">Can't find restaurant</div>
+    <div class="horizontal-bar-thin"></div>
+    <div class="data-value-black">Can't find parking</div>
+    <div class="horizontal-bar-thin"></div>
+    <div class="data-value-black">Restaurant closed</div>
+    <div class="data-value-grey">Other</div>
+    <div class="data-value-black">Issue not listed</div>
+    <div class="horizontal-bar-thin"></div>
+
+    <script>
+
+    </script>
+
+</body>
+</html>

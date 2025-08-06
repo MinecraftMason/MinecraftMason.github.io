@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UberEats</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            padding-top: 100px; /* Adjust based on your header height */
+            font-family: Arial, sans-serif;
+        }
+        
+        .sticky-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px; /* Adjust height as needed */
+            z-index: 1000;
+        }
+        
+        .sticky-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures image covers the space without distortion */
+        }
+
+        .inverse-footer-header {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80px; /* Adjust height as needed */
+            z-index: 1000;
+            background-color: white;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.2); /* Shadow above */
+        }
+
+        .data-value {
+            font-size: 20px;
+            padding-left: 20px;
+            padding-bottom: 10px;
+            padding-top: 10px;
+        }
+
+        .data-value-bold {
+            font-size: 20px;
+            font-weight: bold;
+            padding-left: 20px;
+        }
+
+        .data-value-bold-big {
+            font-size: 32px;
+            font-weight: bold;
+            padding-left: 20px;
+            padding-bottom: 10px;
+            padding-top: 10px;
+        }
+
+        .horizontal-bar {
+            width: 100%;
+            height: 10px;
+            background-color: #e0e0e0c3; /* Light gray color */
+            margin: 0; /* Remove any default margins */
+            padding: 5px; /* Remove any default padding */
+        }
+
+        .horizontal-bar-thin {
+            width: 100%;
+            height: 2px;
+            background-color: #e0e0e0c3; /* Light gray color */
+            margin: 0; /* Remove any default margins */
+            padding: 1px; /* Remove any default padding */
+        }
+
+        .horizontal-bar-white {
+            width: 100%;
+            height: 10px;
+            background-color: white; 
+            margin: 0; /* Remove any default margins */
+            padding: 10px; /* Remove any default padding */
+        }
+
+        .blank-space {
+            width: 100%;
+            height: 100px;
+            background-color: white; 
+            margin: 0; /* Remove any default margins */
+            padding: 10px; /* Remove any default padding */
+        }
+
+        .rounded-box {
+            width: 92%; /* Adjust width as needed */
+            padding: 20px;
+            border: 2px solid #e0e0e0c3; /* Gray outline */
+            border-radius: 15px; /* Controls corner roundness */
+            margin: 20px auto; /* Centers the box */
+            background-color: white; /* Light gray background */
+        }
+
+        .nav-button {
+            background-color: black;
+            color: white;
+            border: none;
+            width: 92%;
+            padding: 12px 24px;
+            border-radius: 10px; /* Adjust for more/less rounding */
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px;
+        }
+
+        .nav-button-grey {
+            background-color: rgb(222, 222, 222);
+            color: rgb(82, 82, 82);
+            border: none;
+            width: 92%;
+            padding: 12px 24px;
+            border-radius: 10px; /* Adjust for more/less rounding */
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Header - 'sticks' to top of page -->
+    <header class="sticky-header" onclick="window.location.href='arrive_map.html'">
+        <img src="02-top.jpg" alt="You've arrived">
+    </header>
+
+    <div class="data-container" id="orderDataContainer">
+        <!-- Data will be inserted here by JavaScript -->
+        <div class="no-data">No order data found in storage</div>
+    </div>
+
+    <!-- Note from business -->
+    <div class="data-value-bold"><br>Note from business</div>
+    <div class="data-value">
+        Find parking. Enter restaurant and ask for Uber Eats order by customer name and order #.
+    </div>
+
+    <div class="horizontal-bar"></div> <!-- Thick grey separation bar -->
+
+    <div class="horizontal-bar-white"></div> <!-- Add space between different elements -->
+    <div class="data-value-bold">Pick up 1 order</div>
+
+    <!-- Verify order box -->
+    <div class="rounded-box"> 
+        <div class="data-value-bold-big" id="orderbox"></div>
+        <div class="data-value">9788C - 1 item</div>
+        <!-- Button goes to order info page-->
+        <button class="nav-button" id="toggleVerify">
+        Verify this order
+        </button>
+    </div>
+
+    <div class="horizontal-bar"></div>
+
+    <!-- Help and support -->
+    <div class="horizontal-bar-white"></div>
+    <div class="data-value-bold">
+        Help and support
+    </div>
+    <div class="horizontal-bar-white"></div>
+
+    <div class="horizontal-bar-thin"></div> <!-- Thin grey separation bar -->
+    <div class="horizontal-bar-white"></div>
+    <div class="data-value" id="helpPage" onclick="window.location.href='help_page.html'">Report issue</div>
+    <div class="horizontal-bar-white"></div>
+    <div class="horizontal-bar-thin"></div>
+
+    <!-- Add extra space at the bottom of page so we can scroll down
+    without the footer blocking anything -->
+    <div class="blank-space"></div>
+
+    <!-- Complete order button -->
+    <footer class="inverse-footer-header">
+        <button class="nav-button-grey" id="toggleComplete" onclick="window.location.href='end_map.html'">
+            Complete pickup
+        </button>
+    </footer>
+
+    <script>
+        window.addEventListener('load', function() {
+            let verified = false; // Order starts out unveified
+            const container = document.getElementById('orderDataContainer');
+            const clearBtn = document.getElementById('clearStorage');
+            
+            // Retrieve and display data
+            function displayOrderData() {
+                const savedData = localStorage.getItem('orderFormData');
+                const orderBox = document.getElementById('orderbox');
+                
+                if (savedData) {
+                    const orderData = JSON.parse(savedData);
+                    
+                    // Displays resturant and address info
+                    container.innerHTML = `
+                        <div class="data-item">
+                            <div class="data-value-bold-big">${orderData.restaurant || 'Not specified'}</div>
+                            <div class="data-value">${orderData.address || 'not specified'}</div>
+                    `
+                    // Displays customer name
+                    orderBox.innerHTML = `
+                        <div onclick="window.location.href='order_details.html'">${orderData.name.toUpperCase() || 'Customer'}</div>
+                    `;
+                } else {
+                    container.innerHTML = '<div class="no-data">No order data found in storage</div>';
+                    orderBox.innerHTML = '<p class="box-text">No order data found</p>';
+                }
+            }
+            
+            // Initial display
+            displayOrderData();
+        });
+
+        const verifiedButton = document.getElementById('toggleVerify');
+        const completeButton = document.getElementById('toggleComplete');
+        
+        // When the verify this order button is clicked - changes text to "Verified"
+        verifiedButton.addEventListener('click', function() {
+            verifiedButton.textContent = "Verified";
+            // Verify button becomes light grey with black text
+            verifiedButton.style.backgroundColor = "rgb(222, 222, 222)";
+            verifiedButton.style.color = "black";
+            // Complete pickup button becomes 'active' black with white text
+            completeButton.style.backgroundColor = "black";
+            completeButton.style.color = "white";
+        });
+    </script>
+
+</body>
+</html>

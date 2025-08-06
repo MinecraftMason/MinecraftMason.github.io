@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UberEats</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            padding-top: 100px; /* Adjust based on your header height */
+            font-family: Arial, sans-serif;
+        }
+        
+        .sticky-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 250px; /* Adjust height as needed */
+            z-index: 1000;
+        }
+        
+        .sticky-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures image covers the space without distortion */
+        }
+
+        .data-value {
+            font-size: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 50px;
+            font-weight: lighter;
+        }
+
+        .data-value-grey {
+            font-size: 12px;
+            padding-left: 20px;
+            padding-bottom: 10px;
+            padding-top: 10px;
+            background-color: #e0e0e0c3;
+            color: rgb(82, 82, 82);
+        }
+
+        .data-value-black {
+            font-size: 14px;
+            padding-left: 20px;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        .data-value-item {
+            font-size: 14px;
+            padding-left: 20px;
+            padding-bottom: 10px;
+        }
+
+        .data-value-details {
+            font-size: 12px;
+            padding-left: 40px;
+            padding-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .data-value-number {
+            font-size: 16px;
+            padding-left: 20px;
+            font-weight: bold;
+            color: rgb(82, 82, 82);
+            padding-bottom: 20px;
+        }
+
+        .data-value-bold-big {
+            font-size: 32px;
+            font-weight: bold;
+            padding-left: 20px;
+            padding-top: 10px;
+        }
+
+        .horizontal-bar-thin {
+            width: 100%;
+            height: 2px;
+            background-color: #e0e0e0c3; /* Light gray color */
+            margin: 0; /* Remove any default margins */
+            padding: 1px; /* Remove any default padding */
+        }
+
+        .blank-space {
+            width: 100%;
+            height: 200px;
+            background-color: white; 
+            margin: 0; /* Remove any default margins */
+            padding: 10px; /* Remove any default padding */
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Header - 'sticks' to top of page -->
+    <header class="sticky-header">
+        <img src="order-details-top.png" alt="Order details" onclick="window.location.href='home.html'">
+    </header>
+
+    <!-- Adding a gap here so elements don't get hidden under the header -->
+    <div class="blank-space"></div>
+
+    <div class="data-value-bold-big" id="customerName">Name</div>
+    <div class="data-value-number">9788C</div>
+
+    <div class="data-value-item" id="item">Item</div>
+    <div class="data-value-details" id="itemDetails">Item details</div>
+
+    <div class="data-value-grey">Order status</div>
+    <div class="data-value-black">Not ready</div>
+    <div class="horizontal-bar-thin"></div>
+    <div class="data-value-black" onclick="window.location.href='help_page.html'">Report issue</div>
+
+    <script>
+        window.addEventListener('load', function() {
+            const name = document.getElementById('customerName');
+            const item = document.getElementById('item');
+            const itemDetails = document.getElementById('itemDetails');
+            
+            // Retrieve and display data
+            function displayOrderData() {
+                const savedData = localStorage.getItem('orderFormData');
+                
+                if (savedData) {
+                    const orderData = JSON.parse(savedData);
+                    
+                    // Displays customer name
+                    name.innerHTML = `
+                    <div>${orderData.name.toUpperCase() || 'Customer'}</div>`
+                    item.innerHTML = `
+                    <div>${orderData.item || 'Item'}</div>`
+                    itemDetails.innerHTML = `
+                    <div>${orderData.itemDetails.replace(/\n/g, '<br>') || 'Item'}</div>`
+                } else {
+                    name.innerHTML = '<div class="no-data">No customer data found</div>';
+                    item.innerHTML = '<div class="no-data">No item data</div>';
+                    itemDetails.innerHTML = '<div class="no-data">No details available</div>';
+                }
+            }
+            
+            // Initial display
+            displayOrderData();
+        });
+    </script>
+
+</body>
+</html>
